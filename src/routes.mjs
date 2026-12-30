@@ -16,10 +16,16 @@ const MISSING_UI_HTML = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AIS 本地伴侣 — 控制面板尚未构建</title>
   <style>
-    body { margin: 0; padding: 32px; font-family: system-ui, -apple-system, sans-serif; background: #1c1b20; color: #e7e3e8; line-height: 1.6; }
-    .card { max-width: 600px; margin: 48px auto; padding: 24px 28px; border: 1px solid #343139; border-radius: 12px; background: #242229; }
+    :root { color-scheme: dark light; }
+    body { margin: 0; padding: 32px; font-family: system-ui, -apple-system, sans-serif; background: #1c1b20; color: #ebe7ee; line-height: 1.6; }
+    .card { max-width: 600px; margin: 48px auto; padding: 24px 28px; border: 1px solid #34313b; border-left: 3px solid #b8a0d1; border-radius: 8px; background: #222028; }
     h1 { margin: 0 0 12px; font-size: 20px; }
-    code { padding: 2px 6px; border-radius: 4px; background: #141318; color: #f2c97d; }
+    code { padding: 2px 6px; border-radius: 4px; background: #131218; color: #eac182; }
+    @media (prefers-color-scheme: light) {
+      body { background: #f4f3f7; color: #1d1b24; }
+      .card { border-color: rgba(29, 27, 36, 0.16); border-left-color: #69448a; background: #faf9fc; }
+      code { background: #e3e0ea; color: #684387; }
+    }
   </style>
 </head>
 <body>

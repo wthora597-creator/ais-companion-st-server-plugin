@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import http from 'node:http';
 
-const MAX_REQUEST_BODY_BYTES = 8 * 1024 * 1024; // 8 MiB, matching Go localapi maxBody
+const MAX_REQUEST_BODY_BYTES = 32 * 1024 * 1024; // 32 MiB, matching Go localapi maxBody
 const HEALTH_PROBE_TIMEOUT_MS = 1500;
 const NETWORK_NOTIFY_DEBOUNCE_MS = 5000;
 const WAKE_WAIT_FOR_ACCOUNT_MS = 12000;
@@ -177,7 +177,7 @@ function sendBodyTooLarge(req, res) {
   }
   const body = JSON.stringify({
     error: {
-      message: 'The request exceeds 8 MiB.',
+      message: 'The request exceeds 32 MiB.',
       type: 'invalid_request_error',
       code: 'body_too_large',
     },
@@ -201,7 +201,7 @@ function sendBodyTooLarge(req, res) {
 
   // Drain incoming unread bytes briefly in O(1) memory so the client receives
   // the 413 JSON response cleanly before socket teardown (avoids premature TCP RST).
-  const maxDiscardBytes = 16 * 1024 * 1024;
+  const maxDiscardBytes = 32 * 1024 * 1024;
   let discarded = 0;
   let finished = false;
   let timer = null;
@@ -244,7 +244,7 @@ function readRequestBody(req, maxBytes) {
     if (typeof contentLengthRaw === 'string' && contentLengthRaw.trim().length > 0) {
       const declared = Number(contentLengthRaw.trim());
       if (Number.isFinite(declared) && declared > maxBytes) {
-        reject(createCodedError('body_too_large', 'The request exceeds 8 MiB.'));
+        reject(createCodedError('body_too_large', 'The request exceeds 32 MiB.'));
         return;
       }
     }
@@ -271,7 +271,7 @@ function readRequestBody(req, maxBytes) {
       totalBytes += chunk.length;
       if (totalBytes > maxBytes) {
         chunks.length = 0;
-        fail(createCodedError('body_too_large', 'The request exceeds 8 MiB.'));
+        fail(createCodedError('body_too_large', 'The request exceeds 32 MiB.'));
         return;
       }
       chunks.push(chunk);
@@ -1039,7 +1039,7 @@ export class LoopbackGateway {
       }
     }
 
-    // Buffer bounded request body (up to 8 MiB) so 1-time ECONNREFUSED retry can replay verbatim.
+    // Buffer bounded request body (up to 32 MiB) so 1-time ECONNREFUSED retry can replay verbatim.
     let bodyBuf = Buffer.alloc(0);
     if (method === 'POST') {
       try {
@@ -1095,16 +1095,21 @@ export class LoopbackGateway {
     }
 
     // Step C + D: Request tracking, WakeLock, zero-buffer SSE streaming proxy, abort propagation, 1-time retry.
-    await this._proxyToWorker(req, res, {
+    const proxyOpts = {
       method,
       pathname,
       rawUrl,
       bodyBuf,
       initialPort: targetPort,
-    });
+    };
+    bodyBuf = null;
+    await this._proxyToWorker(req, res, proxyOpts);
   }
 
-  _proxyToWorker(req, res, { method, pathname, rawUrl, bodyBuf, initialPort }) {
+  _proxyToWorker(req, res, proxyOpts) {
+    const { method, pathname, rawUrl, initialPort } = proxyOpts;
+    let pendingBody = proxyOpts.bodyBuf;
+    proxyOpts.bodyBuf = null;
     return new Promise((resolve) => {
       // Step C: Request Tracking & WakeLock
       this._activeProxyRequests += 1;
@@ -1165,6 +1170,7 @@ export class LoopbackGateway {
           return;
         }
         cleanedUp = true;
+        pendingBody = null;
 
         this._activeProxyHandles.delete(onClientAbort);
         req.removeListener('aborted', onClientAbort);
@@ -1258,8 +1264,8 @@ export class LoopbackGateway {
         upstreamHeaders.host = `127.0.0.1:${targetPort}`;
         upstreamHeaders.authorization = `Bearer ${this._safeGetPairingKey()}`;
         upstreamHeaders.connection = 'close';
-        if (method === 'POST' || bodyBuf.length > 0) {
-          upstreamHeaders['content-length'] = String(bodyBuf.length);
+        if (method === 'POST' || (pendingBody && pendingBody.length > 0)) {
+          upstreamHeaders['content-length'] = String(pendingBody ? pendingBody.length : 0);
         }
 
         const upstreamReq = http.request({
@@ -1287,6 +1293,7 @@ export class LoopbackGateway {
           }
 
           headersReceived = true;
+          pendingBody = null;
           currentUpstreamRes = upstreamRes;
 
           const statusCode = upstreamRes.statusCode || 502;
@@ -1421,8 +1428,8 @@ export class LoopbackGateway {
           cleanup();
         });
 
-        if (bodyBuf.length > 0) {
-          upstreamReq.write(bodyBuf);
+        if (pendingBody && pendingBody.length > 0) {
+          upstreamReq.write(pendingBody);
         }
         upstreamReq.end();
       };
