@@ -366,7 +366,7 @@ export class LoopbackGateway {
     workerSupervisor,
     wakeLock = null,
     engineManager,
-    version = '1.1.0',
+    version = '1.2.0',
     platformId = '',
     onListenChanged = null,
   } = {}) {
@@ -384,7 +384,7 @@ export class LoopbackGateway {
     this._workerSupervisor = workerSupervisor;
     this._wakeLock = wakeLock;
     this._engineManager = engineManager;
-    this._version = typeof version === 'string' && version ? version : '1.1.0';
+    this._version = typeof version === 'string' && version ? version : '1.2.0';
     this._platformId = typeof platformId === 'string' ? platformId : '';
     this._onListenChanged = typeof onListenChanged === 'function' ? onListenChanged : null;
 

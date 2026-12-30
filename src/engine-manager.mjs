@@ -17,7 +17,7 @@ const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 const MAX_REDIRECTS = 5;
 const MAX_CHECKSUMS_BYTES = 256 * 1024;
 const DEFAULT_TIMEOUT_MS = 60000;
-const USER_AGENT = 'ais-companion-st-server-plugin/1.1.0';
+const USER_AGENT = 'ais-companion-st-server-plugin/1.2.0';
 
 const KNOWN_ERROR_CODES = new Set([
   'busy',
@@ -393,6 +393,7 @@ class SocketByteReader {
   _flushWaiter() {
     if (!this._waiter) return;
     if (this._buf.length >= this._waiter.needed) {
+      this._socket.pause();
       const { needed, resolve } = this._waiter;
       this._waiter = null;
       const out = this._buf.subarray(0, needed);
@@ -417,6 +418,7 @@ class SocketByteReader {
     }
     return new Promise((resolve, reject) => {
       this._waiter = { needed, resolve, reject };
+      this._socket.resume();
     });
   }
 

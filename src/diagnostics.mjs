@@ -442,7 +442,7 @@ function safeCall(fn, fallback = null) {
 }
 
 export function buildPluginDiagnosticReport({
-  version = '1.1.0',
+  version = '1.2.0',
   platformInfo = {},
   store = null,
   engineManager = null,
@@ -543,7 +543,7 @@ export function buildPluginDiagnosticReport({
   const report = {
     ...baseFromWorker,
     service: 'ais-companion',
-    version: typeof version === 'string' && version ? version : '1.1.0',
+    version: typeof version === 'string' && version ? version : '1.2.0',
     host_mode: 'st-server-plugin',
     platform_id: platformInfo?.platformId || '',
     os_label: platformInfo?.osLabel || '',

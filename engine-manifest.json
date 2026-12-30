@@ -1,43 +1,43 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "releaseRepo": "wthora597-creator/ais-companion",
-  "releaseTag": "v1.1.0",
-  "checksumsAsset": "SHA256SUMS-1.1.0",
+  "releaseTag": "v1.2.0",
+  "checksumsAsset": "SHA256SUMS-1.2.0",
   "platforms": {
     "android-arm64": {
       "binaryName": "ais-service-android-arm64",
-      "assetName": "ais-service-android-arm64-1.1.0.gz",
-      "sha256": "d246e6625e63a163d27a681017e29be08d850660f4d6021d5824daef07e7fa79"
+      "assetName": "ais-service-android-arm64-1.2.0.gz",
+      "sha256": "ecc7de47ac05579a58b94de0ea37e5f31bab6c17e3205d783ffa03acd22b44f2"
     },
     "android-x86_64": {
       "binaryName": "ais-service-android-x86_64",
-      "assetName": "ais-service-android-x86_64-1.1.0.gz",
+      "assetName": "ais-service-android-x86_64-1.2.0.gz",
       "sha256": ""
     },
     "windows-amd64": {
       "binaryName": "ais-service-windows-amd64.exe",
-      "assetName": "ais-service-windows-amd64-1.1.0.gz",
-      "sha256": "6a532fdb04a6bebe50f4008855252884537fb7b88ee8a1f62e8631bc13a32ef2"
+      "assetName": "ais-service-windows-amd64-1.2.0.gz",
+      "sha256": "eed6a3762b7cafbb63563e4849ac2a80af172edc277cdd438af2d5b0fe69bdc8"
     },
     "linux-amd64": {
       "binaryName": "ais-service-linux-amd64",
-      "assetName": "ais-service-linux-amd64-1.1.0.gz",
-      "sha256": "a044411ab28df4050ebe203a4f17b7b665491070cf3c9a520023d6d482515cff"
+      "assetName": "ais-service-linux-amd64-1.2.0.gz",
+      "sha256": "626fec421298d8e8c6ef67974aedc2a18f238455ff7cbb88701b180e928910d0"
     },
     "linux-arm64": {
       "binaryName": "ais-service-linux-arm64",
-      "assetName": "ais-service-linux-arm64-1.1.0.gz",
-      "sha256": "9bc545fd9911746715389a1f14c62e5e35737df677d39edd3f7eb281bb07f184"
+      "assetName": "ais-service-linux-arm64-1.2.0.gz",
+      "sha256": "08cda0c47c13e8b4415b6cb35388fd422c1d4085ed6f9bde4f68db03f1c918b3"
     },
     "darwin-arm64": {
       "binaryName": "ais-service-darwin-arm64",
-      "assetName": "ais-service-darwin-arm64-1.1.0.gz",
-      "sha256": "658bb59c07b27b9ad0a9c3106fbc56b34c107169ca886d020125531de902581e"
+      "assetName": "ais-service-darwin-arm64-1.2.0.gz",
+      "sha256": "8a0705c0b9ea99d37c7808f79c57f569a80c2e7d4de8090fc712ce98f9c8a66c"
     },
     "darwin-amd64": {
       "binaryName": "ais-service-darwin-amd64",
-      "assetName": "ais-service-darwin-amd64-1.1.0.gz",
-      "sha256": "c2c1681c281bc27cd3ab05b39f098a7c5bd01a01efa9a9b5a36d8cd10612ce37"
+      "assetName": "ais-service-darwin-amd64-1.2.0.gz",
+      "sha256": "401e6459ad6d25f646d81047b6c16e70a4ebc162c46e962d9847721506a80273"
     }
   }
 }

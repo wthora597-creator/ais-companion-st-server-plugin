@@ -196,7 +196,7 @@ export class PluginController {
   constructor({
     pluginDir = DEFAULT_PLUGIN_DIR,
     dataDir,
-    version = '1.1.0',
+    version = '1.2.0',
     envVars = process.env,
     platformInfo,
     store,
@@ -207,7 +207,7 @@ export class PluginController {
   } = {}) {
     this._pluginDir = path.resolve(pluginDir || DEFAULT_PLUGIN_DIR);
     this._envVars = envVars ?? process.env;
-    this._version = typeof version === 'string' && version ? version : '1.1.0';
+    this._version = typeof version === 'string' && version ? version : '1.2.0';
     this._platformInfo = platformInfo || detectPlatform({ envVars: this._envVars });
     this._dataDir = dataDir ? path.resolve(dataDir) : resolveDataDir(this._pluginDir, this._envVars);
 
